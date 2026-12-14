@@ -1,0 +1,19 @@
+# Optional local MLflow trace store with bounded retention (Rung 3)
+schema_version: "2"
+rung: 3
+hosts:
+  station:
+    profile: station
+    connection: {kind: local}
+    capabilities: [core, hygiene, collector, trace-store]
+topology:
+  tracing:
+    engine: mlflow
+    primary_host: station
+    bind_mode: loopback
+    port: 5000
+    redactor_port: 4318
+    retention_max_gb: 10
+    export_timeout_ms: 2000
+    spool_max_mb: 50
+    export_from: []

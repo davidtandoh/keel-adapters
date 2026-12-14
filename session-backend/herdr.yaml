@@ -1,0 +1,12 @@
+# Session backend: Herdr workspace panes
+schema_version: "2"
+rung: 1
+hosts:
+  local:
+    profile: laptop
+    connection: {kind: local}
+    capabilities: [core, hygiene]
+session_backend:
+  default: herdr
+  herdr_bin: herdr
+  idle_detach_secs: 900

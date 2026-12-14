@@ -1,0 +1,12 @@
+# Knowledge adapter: default Git Markdown + local FTS/BM25 index
+schema_version: "2"
+rung: 1
+hosts:
+  local:
+    profile: laptop
+    connection: {kind: local}
+    capabilities: [core, hygiene]
+knowledge:
+  adapter: git-markdown-fts
+  retrieval_policy: explicit-tool
+  insertion_policy: proposal-first

@@ -1,0 +1,10 @@
+# Glass adapter: default local shell (zero extra dependencies)
+schema_version: "2"
+rung: 1
+hosts:
+  local:
+    profile: laptop
+    connection: {kind: local}
+    capabilities: [core, hygiene]
+glass:
+  adapter: terminal

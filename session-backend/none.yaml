@@ -1,0 +1,11 @@
+# Session backend: disabled (read-only fleet diagnostics only)
+schema_version: "2"
+rung: 1
+hosts:
+  local:
+    profile: laptop
+    connection: {kind: local}
+    capabilities: [core, hygiene]
+session_backend:
+  default: none
+  idle_detach_secs: 900

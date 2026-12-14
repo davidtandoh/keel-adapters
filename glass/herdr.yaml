@@ -1,0 +1,14 @@
+# Glass adapter: Herdr (`herdr` CLI on PATH; non-terminal glass requires rung >= 2)
+schema_version: "2"
+rung: 2
+hosts:
+  station:
+    profile: station
+    connection: {kind: local}
+    capabilities: [core, hygiene]
+glass:
+  adapter: herdr
+session_backend:
+  default: herdr
+  herdr_bin: herdr
+  idle_detach_secs: 900

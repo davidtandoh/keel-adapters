@@ -1,0 +1,11 @@
+# Front door adapter: explicit disabled default (read-only diagnostics only when enabled)
+schema_version: "2"
+rung: 2
+hosts:
+  station:
+    profile: station
+    connection: {kind: local}
+    capabilities: [core, hygiene]
+front_door:
+  adapter: grok-bot
+  enabled: false

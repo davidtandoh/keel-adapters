@@ -1,0 +1,15 @@
+[Unit]
+Description=Keel Loopback OTLP Redacting Filter
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/share/keel-adapters/tracing/otlp_redacting_filter.py --listen 127.0.0.1:4318 --upstream http://127.0.0.1:5000
+Restart=on-failure
+RestartSec=5
+MemoryHigh=256M
+MemoryMax=512M
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

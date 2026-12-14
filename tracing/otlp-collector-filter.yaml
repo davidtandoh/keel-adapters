@@ -1,0 +1,18 @@
+# Optional OTLP collector + loopback redacting filter topology (Rung 2/3)
+schema_version: "2"
+rung: 2
+hosts:
+  station:
+    profile: station
+    connection: {kind: local}
+    capabilities: [core, hygiene, trace-store]
+topology:
+  tracing:
+    engine: otlp
+    primary_host: station
+    bind_mode: loopback
+    port: 4319
+    redactor_port: 4318
+    export_timeout_ms: 2000
+    spool_max_mb: 50
+    export_from: []

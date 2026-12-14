@@ -1,0 +1,10 @@
+# Glass adapter: T3 Code (`t3` CLI on PATH; non-terminal glass requires rung >= 2)
+schema_version: "2"
+rung: 2
+hosts:
+  station:
+    profile: station
+    connection: {kind: local}
+    capabilities: [core, hygiene]
+glass:
+  adapter: t3code

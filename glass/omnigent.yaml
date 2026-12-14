@@ -1,0 +1,10 @@
+# Glass adapter: Omnigent (`omnigent` CLI on PATH)
+schema_version: "2"
+rung: 2
+hosts:
+  station:
+    profile: station
+    connection: {kind: local}
+    capabilities: [core, hygiene, omnigent]
+glass:
+  adapter: omnigent

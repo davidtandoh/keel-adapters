@@ -1,0 +1,12 @@
+# Session backend: Rex local loopback daemon
+schema_version: "2"
+rung: 1
+hosts:
+  local:
+    profile: laptop
+    connection: {kind: local}
+    capabilities: [core, hygiene]
+session_backend:
+  default: rex
+  rex_url: http://127.0.0.1:7440
+  idle_detach_secs: 900

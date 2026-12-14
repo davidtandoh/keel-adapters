@@ -1,0 +1,14 @@
+# Knowledge adapter: Obsidian vault with bounded task-scoped preload
+schema_version: "2"
+rung: 1
+hosts:
+  local:
+    profile: laptop
+    connection: {kind: local}
+    capabilities: [core, hygiene]
+knowledge:
+  adapter: obsidian-vault
+  source_path: ~/Documents/EngineeringVault
+  retrieval_policy: task-scoped-preload
+  insertion_policy: proposal-first
+  max_preload_tokens: 1500
