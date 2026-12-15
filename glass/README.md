@@ -14,11 +14,13 @@ The `glass` slot selects **which client UI or workspace displays and interacts w
 ## Orthogonal Swap Workflow
 
 1. Copy the desired `glass/*.yaml` snippet into your `fleet.yaml` (note: non-`terminal` glass adapters require `rung: 2` or `3`).
-2. Keep or change `session_backend` independently (e.g., `omnigent` + `tmux`, or `t3code` + `herdr`, or `t3code` + `tmux`).
-3. Verify locally before launching:
+2. Keep or change `session_backend` independently (e.g., `omnigent` + `tmux`, `omnigent` + `rex`, `t3code` + `herdr`, or `t3code` + `tmux`).
+3. Keep or override component provenance (`track: upstream` vs `track: fork` via `source_override` in [`components/`](../components/README.md)) independently of which `glass` adapter you pick.
+4. Verify locally and cross-check against your Spec 21 lockfile before launching:
 
 ```sh
 keel adapter check --config glass/omnigent.yaml --json
+keel adapter check --config glass/omnigent.yaml --lock components/components.lock.upstream.yaml --json
 keel adapter render --config glass/omnigent.yaml --json
 ```
 

@@ -1,0 +1,74 @@
+# Spec 21 Component Lock (upstream track)
+# Public-safe illustrative pins using example.org URLs (preview-only for check-pins / --dry-run
+# until replaced with real release URLs and checksums).
+# applies_to.profiles uses manifest host profile labels (station, linux_worker, laptop);
+# `keel init --profile` accepts `laptop | station | worker`.
+# Validate offline syntax/pins with: keel component check-pins --lock components/components.lock.upstream.yaml --json
+
+schema_version: "2"
+components:
+  keel:
+    track: upstream
+    version: "0.1.1"
+    sha256: "0000000000000000000000000000000000000000000000000000000000000001"
+    upstream: "https://example.org/releases/keel/v0.1.1"
+    binary_name: "keel"
+    optional: false
+    applies_to:
+      profiles: ["station", "linux_worker", "laptop"]
+    probe:
+      command: ["keel", "--version"]
+      timeout_s: 3
+    owners:
+      darwin: release_archive
+      linux: release_archive
+
+  omnigent:
+    track: upstream
+    version: "0.26.0"
+    sha256: "0000000000000000000000000000000000000000000000000000000000000002"
+    upstream: "https://example.org/releases/omnigent/v0.26.0"
+    binary_name: "omnigent"
+    optional: true
+    applies_to:
+      profiles: ["station", "linux_worker", "laptop"]
+      adapter: "glass=omnigent"
+    probe:
+      command: ["omnigent", "--version"]
+      timeout_s: 5
+    owners:
+      darwin: mise
+      linux: wrapper
+
+  t3code:
+    track: upstream
+    version: "0.1.0"
+    sha256: "0000000000000000000000000000000000000000000000000000000000000003"
+    upstream: "https://example.org/releases/t3code/v0.1.0"
+    binary_name: "t3"
+    optional: true
+    applies_to:
+      profiles: ["station", "laptop"]
+      adapter: "glass=t3code"
+    probe:
+      command: ["t3", "--version"]
+      timeout_s: 3
+    owners:
+      darwin: mise
+
+  herdr:
+    track: upstream
+    version: "0.1.0"
+    sha256: "0000000000000000000000000000000000000000000000000000000000000004"
+    upstream: "https://example.org/releases/herdr/v0.1.0"
+    binary_name: "herdr"
+    optional: true
+    applies_to:
+      profiles: ["station", "linux_worker", "laptop"]
+      adapter: "session_backend=herdr"
+    probe:
+      command: ["herdr", "--version"]
+      timeout_s: 3
+    owners:
+      darwin: mise
+      linux: mise

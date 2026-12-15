@@ -1,0 +1,22 @@
+# Fleet manifest recipe exercising Spec 21 top-level source_override rules.
+# Matches components/components.lock.fork-override.yaml (public-safe example.org URLs),
+# overriding omnigent to a team fork URL and switching herdr back to upstream.
+schema_version: "2"
+rung: 2
+hosts:
+  station:
+    profile: station
+    connection: {kind: local}
+    capabilities: [core, hygiene, omnigent]
+glass:
+  adapter: omnigent
+session_backend:
+  default: herdr
+  herdr_bin: herdr
+  idle_detach_secs: 900
+source_override:
+  omnigent:
+    track: fork
+    fork: "https://example.org/team-override/omnigent.git"
+  herdr:
+    track: upstream
