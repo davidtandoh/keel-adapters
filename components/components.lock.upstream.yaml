@@ -1,6 +1,9 @@
 # Spec 21 Component Lock (upstream track)
-# Public-safe illustrative pins using example.org URLs.
-# Validate with: keel component check-pins --lock components/components.lock.upstream.yaml --json
+# Public-safe illustrative pins using example.org URLs (preview-only for check-pins / --dry-run
+# until replaced with real release URLs and checksums).
+# applies_to.profiles uses manifest host profile labels (station, linux_worker, laptop);
+# `keel init --profile` accepts `laptop | station | worker`.
+# Validate offline syntax/pins with: keel component check-pins --lock components/components.lock.upstream.yaml --json
 
 schema_version: "2"
 components:

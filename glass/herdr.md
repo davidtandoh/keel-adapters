@@ -44,4 +44,4 @@ keel adapter check --config glass/herdr.yaml --json
 keel adapter check --config glass/herdr.yaml --lock components/components.lock.upstream.yaml --json
 ```
 
-To pin Herdr to a maintainer fork instead of upstream without changing your `glass` or `session_backend` topology, use `track: fork` or a `source_override.herdr` entry in `fleet.yaml` (see [`components/components.lock.fork-override.yaml`](../components/components.lock.fork-override.yaml) and [`components/fleet-source-override.yaml`](../components/fleet-source-override.yaml)).
+To pin Herdr to a maintainer fork instead of upstream without changing your `glass` or `session_backend` topology, use `track: fork` or a top-level `source_override.herdr` entry in `fleet.yaml` (keyed by component name, not per-host; see [`components/components.lock.fork-override.yaml`](../components/components.lock.fork-override.yaml) and [`components/fleet-source-override.yaml`](../components/fleet-source-override.yaml)). Lockfile `applies_to.profiles` uses manifest host profile labels (`station`, `linux_worker`, `laptop`), whereas `keel init --profile` accepts `laptop | station | worker`.

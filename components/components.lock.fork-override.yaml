@@ -1,7 +1,11 @@
 # Spec 21 Component Lock (fork + upstream mixed track)
-# Public-safe illustrative pins using example.org URLs.
+# Public-safe illustrative pins using example.org URLs (preview-only for check-pins / --dry-run
+# until replaced with real URLs, commits, and checksums).
 # Fork-tracked components never silently fall back to upstream; pair with
-# components/fleet-source-override.yaml to test per-host source_override rules.
+# components/fleet-source-override.yaml to test top-level source_override rules
+# (source_override is a top-level map keyed by component name in fleet.yaml; Host has no source_override field).
+# applies_to.profiles uses manifest host profile labels (station, linux_worker, laptop);
+# `keel init --profile` accepts `laptop | station | worker`.
 
 schema_version: "2"
 components:

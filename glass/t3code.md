@@ -4,7 +4,7 @@ Use **T3 Code** as a lightweight coding UI / workspace (`glass`) instead of Omni
 
 ## 1. Prerequisites
 
-- Rung 2 or Rung 3 manifest (`rung >= 2`)
+- Rung 2 or Rung 3 manifest (`rung >= 2`, e.g., `station` or `linux_worker` host profile; `keel init --profile` accepts `laptop | station | worker`)
 - `t3` CLI available on `PATH` (`t3 --version`)
 
 ## 2. Manifest Recipe (`glass/t3code.yaml`)

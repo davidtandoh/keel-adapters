@@ -6,7 +6,7 @@ Run **Omnigent** as your multi-agent web workspace ("glass") while **Keel** rema
 
 ## 1. Prerequisites
 
-- Rung 2 (`station`) or Rung 3 (`linux-worker` / multi-host) manifest
+- Rung 2 (`station`) or Rung 3 (`linux_worker` / multi-host) manifest (`applies_to.profiles` in Spec 21 lockfiles uses `station`, `linux_worker`, `laptop`; `keel init --profile` accepts `laptop | station | worker`)
 - `omnigent` installed and resolvable on `PATH` (probed via `omnigent --version`)
 - Optional: `tmux`, `herdr`, or `rex` for attached pane takeover via `session_backend`
 
@@ -38,7 +38,7 @@ Look for `"status": "ready"` under the `glass` slot when `omnigent` is on `PATH`
 
 ### Tracking Upstream vs. Fork Orthogonally
 
-Pinning **where** `omnigent` comes from (`track: upstream` vs `track: fork`) is orthogonal to selecting `glass.adapter: omnigent`. To run a maintainer fork without rewriting your adapter layout, pair `components/components.lock.fork-override.yaml` with a `source_override` block in `fleet.yaml` (see [`components/fleet-source-override.yaml`](../components/fleet-source-override.yaml)) and validate:
+Pinning **where** `omnigent` comes from (`track: upstream` vs `track: fork`) is orthogonal to selecting `glass.adapter: omnigent`. To run a maintainer fork without rewriting your adapter layout, pair `components/components.lock.fork-override.yaml` with a top-level `source_override` map in `fleet.yaml` (keyed by component name, not per-host; see [`components/fleet-source-override.yaml`](../components/fleet-source-override.yaml)) and validate:
 
 ```sh
 keel adapter check --config components/fleet-source-override.yaml --lock components/components.lock.fork-override.yaml --json
@@ -58,6 +58,8 @@ codex mcp add keel -- keel mcp --config ~/.config/keel/fleet.yaml
 # Antigravity
 agy mcp add keel -- keel mcp --config ~/.config/keel/fleet.yaml
 ```
+
+> Omit `--config ~/.config/keel/fleet.yaml` if you have not created a `fleet.yaml` manifest yet.
 
 All 12 `keel mcp` tools (`keel_status`, `keel_doctor`, `keel_inspect`, `keel_governor_status`, `keel_advise`, `keel_decisions`, `keel_housekeep`, `keel_workers`, `keel_proposals`, `keel_sessions_list`, `keel_sessions_search`, `keel_sessions_read`) are strictly read-only. See [`harnesses/`](../harnesses/README.md) for details.
 

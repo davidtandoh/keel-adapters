@@ -1,4 +1,7 @@
-# Session backend: Rex local loopback daemon
+# Session backend: Rex local loopback HTTP/WebSocket endpoint
+# Stock Rex 1.0.1 defaults to a Unix socket; expose loopback TCP with:
+#   rex server run --extra-listen http://127.0.0.1:7440 --allow-anonymous
+# (bind strictly to 127.0.0.1; idle_detach_secs is recorded metadata, not auto-enforced).
 schema_version: "2"
 rung: 1
 hosts:
