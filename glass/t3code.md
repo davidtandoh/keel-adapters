@@ -23,10 +23,11 @@ session_backend:
   default: auto # resolves to herdr or tmux independently of T3 Code
 ```
 
-## 3. Validate
+## 3. Validate & Check Lock Alignment
 
 ```sh
 keel adapter check --config glass/t3code.yaml --json
+keel adapter check --config glass/t3code.yaml --lock components/components.lock.upstream.yaml --json
 ```
 
-Notice you can swap `glass.adapter: t3code` ↔ `glass.adapter: omnigent` ↔ `glass.adapter: herdr` orthogonally while holding `session_backend` and `method` constant.
+Notice you can swap `glass.adapter: t3code` ↔ `glass.adapter: omnigent` ↔ `glass.adapter: herdr` orthogonally while holding `session_backend` and `method` constant. Provenance (`track: upstream` vs `track: fork` via `source_override` in [`components/`](../components/README.md)) is likewise independent of the `glass` choice.

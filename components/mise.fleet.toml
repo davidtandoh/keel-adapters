@@ -1,0 +1,13 @@
+# Cross-machine CLI tool baseline managed by mise (https://mise.jdx.dev)
+# Keep generic developer CLIs here, separate from Keel-pinned sidecars and adapters
+# tracked in components.lock (Spec 21).
+
+[tools]
+uv = "0.6"
+ruff = "0.9"
+shellcheck = "0.10"
+node = "22"
+pnpm = "10"
+gh = "2"
+ripgrep = "14"
+jq = "1.7"

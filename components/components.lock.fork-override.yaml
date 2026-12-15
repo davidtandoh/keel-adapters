@@ -1,0 +1,76 @@
+# Spec 21 Component Lock (fork + upstream mixed track)
+# Public-safe illustrative pins using example.org URLs.
+# Fork-tracked components never silently fall back to upstream; pair with
+# components/fleet-source-override.yaml to test per-host source_override rules.
+
+schema_version: "2"
+components:
+  keel:
+    track: upstream
+    version: "0.1.1"
+    sha256: "0000000000000000000000000000000000000000000000000000000000000001"
+    upstream: "https://example.org/releases/keel/v0.1.1"
+    binary_name: "keel"
+    optional: false
+    applies_to:
+      profiles: ["station", "linux_worker", "laptop"]
+    probe:
+      command: ["keel", "--version"]
+      timeout_s: 3
+    owners:
+      darwin: release_archive
+      linux: release_archive
+
+  omnigent:
+    track: fork
+    version: "0.26.0.dev0"
+    commit: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    upstream: "https://example.org/upstream/omnigent.git"
+    fork: "https://example.org/maintainer/omnigent.git"
+    binary_name: "omnigent"
+    optional: false
+    applies_to:
+      profiles: ["station", "linux_worker", "laptop"]
+      adapter: "glass=omnigent"
+    probe:
+      command: ["omnigent", "--version"]
+      http_health: "http://127.0.0.1:52131/health"
+      timeout_s: 5
+    owners:
+      laptop: mise
+      station: agent-kit
+      linux_worker: wrapper
+
+  t3code:
+    track: upstream
+    version: "0.1.0"
+    sha256: "0000000000000000000000000000000000000000000000000000000000000003"
+    upstream: "https://example.org/releases/t3code/v0.1.0"
+    binary_name: "t3"
+    optional: true
+    applies_to:
+      profiles: ["station", "laptop"]
+      adapter: "glass=t3code"
+    probe:
+      command: ["t3", "--version"]
+      timeout_s: 3
+    owners:
+      darwin: mise
+
+  herdr:
+    track: fork
+    version: "0.1.0.dev0"
+    commit: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    upstream: "https://example.org/upstream/herdr.git"
+    fork: "https://example.org/maintainer/herdr.git"
+    binary_name: "herdr"
+    optional: true
+    applies_to:
+      profiles: ["station", "linux_worker", "laptop"]
+      adapter: "session_backend=herdr"
+    probe:
+      command: ["herdr", "--version"]
+      timeout_s: 3
+    owners:
+      darwin: mise
+      linux: mise

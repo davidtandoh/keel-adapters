@@ -8,9 +8,9 @@ Keel enforces a strict **single-controller invariant** across all session backen
 
 ## Backends
 
-| Backend | File | Best For |
-| --- | --- | --- |
-| `tmux` *(portable default)* | [`tmux.yaml`](tmux.yaml) | Standard macOS/Linux hosts with zero daemon setup |
-| `herdr` | [`herdr.yaml`](herdr.yaml) | Hosts running Herdr panes (`herdr_bin: herdr`) |
-| `rex` | [`rex.yaml`](rex.yaml) | Local loopback Rex daemon (`http://127.0.0.1:7440`) |
-| `none` | [`none.yaml`](none.yaml) | Strict read-only fleet diagnostics (human takeover disabled) |
+| Backend | File | Guide | Best For |
+| --- | --- | --- | --- |
+| `tmux` *(portable default)* | [`tmux.yaml`](tmux.yaml) | — | Standard macOS/Linux hosts with zero daemon setup |
+| `herdr` | [`herdr.yaml`](herdr.yaml) | [`../glass/herdr.md`](../glass/herdr.md) | Hosts running Herdr panes (`herdr_bin: herdr`) |
+| `rex` | [`rex.yaml`](rex.yaml) | [`rex.md`](rex.md) | Superlogical Rex (`1.0+`, loopback `http://127.0.0.1:7440` + mobile Tailscale pairing) |
+| `none` | [`none.yaml`](none.yaml) | — | Strict read-only fleet diagnostics (human takeover disabled) |
